@@ -1,13 +1,13 @@
 <?php
 /**
- * MCP 帮助文档
+ * MCP help documentation
  *
  * @since 2025/07/23
  */
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate');
 require_once __DIR__ . '/lang.php';
-// 英文/俄文正文片段（含全部工具条目）；没有译文时使用页面内置中文内容
+// English/Russian body fragments (including all tool entries); when no translation exists, the page's built-in content is used
 $npLangFile = np_lang_content('mcp_help');
 ?>
 <!DOCTYPE html>
@@ -108,12 +108,12 @@ $npLangFile = np_lang_content('mcp_help');
         /* Tool Grid */
         .tool-grid {
             display: grid;
-            grid-template-columns: 1fr; /* 单列：长描述阅读体验优先 */
+            grid-template-columns: 1fr; /* single column: reading experience of long descriptions comes first */
             gap: 14px;
             margin-top: 8px;
-            align-items: start; /* 卡片按自身内容取高，消除同行 stretch 拉出的空白 */
+            align-items: start; /* cards size to their own content, removing the blank space caused by same-row stretch */
         }
-        /* 分类标题：横跨整行，可点击折叠/展开 */
+        /* Category title: spans the full row, click to collapse/expand */
         .tool-group-title {
             grid-column: 1 / -1;
             font-size: 15px;
@@ -143,18 +143,18 @@ $npLangFile = np_lang_content('mcp_help');
         .tool-group-title .chev::before { content: "\25BE"; }
         .tool-group.collapsed .tool-group-title .chev::before { content: "\25B8"; }
         .tool-group.collapsed .tool-group-body { display: none; }
-        /* 锚点跳转预留吸顶导航的高度，避免组标题被遮挡 */
+        /* anchor jumps reserve the sticky navigation height so group titles are not covered */
         .tool-group { scroll-margin-top: 64px; }
         @media (max-width: 600px) {
-            .tool-group { scroll-margin-top: 118px; } /* 手机导航条换行更高 */
+            .tool-group { scroll-margin-top: 118px; } /* on phones the navigation bar wraps and is taller */
         }
-        /* 卡片间距由 body 自己的 grid gap 提供（items 不再是外层 grid 的直接子元素） */
+        /* card spacing comes from the body's own grid gap (items are no longer direct children of the outer grid) */
         .tool-group-body {
             display: grid;
             gap: 14px;
             padding: 14px 0 4px;
         }
-        /* 分组锚点导航：吸顶 */
+        /* Group anchor navigation: sticky */
         .group-nav {
             grid-column: 1 / -1;
             position: sticky;
@@ -183,7 +183,7 @@ $npLangFile = np_lang_content('mcp_help');
             border-radius: 12px;
             padding: 18px 20px;
             transition: border-color 0.2s, box-shadow 0.2s;
-            position: relative; /* 供出生日期角标定位 */
+            position: relative; /* for positioning the birth-date badge */
         }
         .tool-item .tool-birth {
             position: absolute;
@@ -208,7 +208,7 @@ $npLangFile = np_lang_content('mcp_help');
             font-size: 13px;
             color: #6b7280;
             line-height: 1.6;
-            /* 75+ 工具描述普遍较长：默认 6 行截断保持扫读节奏，悬停展开全文 */
+            /* 75+ tool descriptions are generally long: truncate to 6 lines by default to keep a scannable rhythm, expand fully on hover */
             display: -webkit-box;
             -webkit-line-clamp: 6;
             -webkit-box-orient: vertical;
@@ -218,7 +218,7 @@ $npLangFile = np_lang_content('mcp_help');
             -webkit-line-clamp: unset;
             overflow: visible;
         }
-        /* 手机端无 hover：单列布局直接展示全文 */
+        /* no hover on phones: single-column layout shows the full text directly */
         @media (max-width: 600px) {
             .tool-item .tool-desc {
                 display: block;
@@ -308,7 +308,7 @@ $npLangFile = np_lang_content('mcp_help');
         a:hover {
             text-decoration: underline;
         }
-        /* ====== 能力引导 ====== */
+        /* ====== Capability intro ====== */
         .intro-lead {
             font-size: 15px;
             color: #4b5563;
@@ -345,8 +345,8 @@ $npLangFile = np_lang_content('mcp_help');
             color: #374151;
             line-height: 1.9;
         }
-        /* ====== 图片样式 ====== */
-        /* 所有图片响应式 */
+        /* ====== Image styles ====== */
+        /* All images responsive */
         .card img {
             display: block;
             max-width: 100%;
@@ -355,12 +355,12 @@ $npLangFile = np_lang_content('mcp_help');
             box-shadow: 0 2px 12px rgba(0,0,0,0.08);
             margin: 12px auto;
         }
-        /* 步骤内的图片容器 */
+        /* Image container inside steps */
         .step-content .img-wrap {
             text-align: center;
             margin: 12px 0 4px;
         }
-        /* 多图容器 — 三张截图横排 */
+        /* Multi-image container — three screenshots in a row */
         .step-images {
             display: flex;
             flex-wrap: wrap;
@@ -372,9 +372,9 @@ $npLangFile = np_lang_content('mcp_help');
             flex: 1 1 160px;
             max-width: 220px;
             min-width: 0;
-            margin: 0; /* 覆盖 .card img 的 margin */
+            margin: 0; /* overrides the margin of .card img */
         }
-        /* 手机窄屏：三张图两行排列 */
+        /* Narrow phone screens: three images in two rows */
         @media (max-width: 560px) {
             .step-images {
                 gap: 10px;
@@ -384,7 +384,7 @@ $npLangFile = np_lang_content('mcp_help');
                 max-width: none;
             }
         }
-        /* 极小屏：全宽单列 */
+        /* Very small screens: full-width single column */
         @media (max-width: 380px) {
             .step-images img {
                 flex: 1 1 100%;
@@ -399,91 +399,91 @@ $npLangFile = np_lang_content('mcp_help');
 
         <!-- ========== Header ========== -->
         <div class="header">
-            <h1>NP Manager MCP 服务</h1>
-            <p>通过 MCP 协议，让 AI 助手读懂、优化并完善你设备中的 APK——学习研究、提升质量、创造价值</p>
-            <span class="badge" id="tool-count-badge">工具数量自动统计</span>
+            <h1>NP Manager MCP Service</h1>
+            <p>Through the MCP protocol, let an AI assistant understand, optimize and refine the APKs on your device — for learning and research, quality improvement and value creation</p>
+            <span class="badge" id="tool-count-badge">Tool count is calculated automatically</span>
         </div>
 
-        <!-- ========== Part 0: 能力引导 ========== -->
+        <!-- ========== Part 0: Capability intro ========== -->
         <div class="card">
-            <h2>先看看它能帮你做什么</h2>
+            <h2>See what it can do for you first</h2>
             <p class="intro-lead">
-                一句话：<strong>把 APK 交给 AI，说人话，拿结果。</strong>
-                MCP 工具覆盖「理解 → 优化 → 构建 → 签名 → 安装 → 验证」完整闭环——
-                AI 直接打开设备上的 APK，读懂并改善 Smali、界面布局、资源表、Dex 甚至 Native 库，
-                改完自动签名装回手机跑给你看。不用反编译工具，不用敲命令，会聊天就会用。
+                In one sentence: <strong>hand the APK to an AI, speak plain language, get results.</strong>
+                The MCP tools cover the full loop of "understand → optimize → build → sign → install → verify" —
+                the AI opens the APK on your device directly, reads and improves Smali, UI layouts, the resource table, Dex and even native libraries,
+                then signs it automatically after the change and installs it back on your phone to show you. No decompilation tools, no commands to type — if you can chat, you can use it.
             </p>
-            <p class="intro-lead" style="margin-bottom:10px;"><strong>一句话能做好的事：</strong></p>
+            <p class="intro-lead" style="margin-bottom:10px;"><strong>Things one sentence can get done:</strong></p>
             <ul>
-                <li><strong>应用研究</strong>：读懂权限与组件、验证签名来源、剖析代码结构与实现思路——像读开源项目一样读懂一个应用</li>
-                <li><strong>体验优化</strong>：清理冗余代码与无用资源、按需精简多语言，让应用更轻、更快、更省电</li>
-                <li><strong>本地化 / 改文案</strong>：resources.arsc 多语言增删改，字符串批量翻译补齐，让应用更懂你的用户</li>
-                <li><strong>界面改进 / 加功能</strong>：布局元素级增删改，本地图片一键打包成 drawable，改完立刻看到效果</li>
-                <li><strong>Dex 治理与重构</strong>：新增类、批量清理无用类、重命名规范包名类名——引用与清单全量同步</li>
-                <li><strong>定制与修复</strong>：为测试场景调整应用标识，Smali / 字节 / SO 级精准修补，修复历史遗留问题</li>
+                <li><strong>App research</strong>: understand permissions and components, verify the signature source, dissect the code structure and implementation approach — read an app the way you read an open-source project</li>
+                <li><strong>Experience optimization</strong>: clean up redundant code and unused resources, trim languages as needed, making the app lighter, faster and more power-efficient</li>
+                <li><strong>Localization / copy changes</strong>: add, delete and edit multilingual entries in resources.arsc, batch-translate and fill in missing strings, so the app better understands your users</li>
+                <li><strong>UI improvements / new features</strong>: add, delete and edit layout elements, and pack local images into drawables in one step — see the result right after the change</li>
+                <li><strong>Dex governance and refactoring</strong>: add classes, batch-clean unused classes, rename packages and classes to a standard form — references and the manifest are fully synchronized</li>
+                <li><strong>Customization and repair</strong>: adjust the app identity for test scenarios, make precise Smali / byte / SO-level patches, and fix long-standing issues</li>
             </ul>
             <p class="intro-lead" style="margin-top:14px;">
-                <strong>我们的期待：</strong>愿这些能力被用于<strong>看清原理</strong>、<strong>优化体验</strong>、<strong>让应用更美</strong>——
-                学习研究、提升质量、创造价值；请尊重开发者的劳动成果，遵守法律与许可约定。
+                <strong>Our hope:</strong> may these capabilities be used to <strong>understand how things work</strong>, <strong>improve the experience</strong> and <strong>make apps better</strong> —
+                for learning and research, quality improvement and value creation; please respect developers' work and comply with the law and license terms.
             </p>
-            <p class="intro-lead" style="margin-top:18px;margin-bottom:12px;">不知道怎么开口？照着这样说就行（把 <span class="path">/xxx/…</span> 换成你自己的路径）：</p>
+            <p class="intro-lead" style="margin-top:18px;margin-bottom:12px;">Not sure how to start? Just say something like this (replace <span class="path">/xxx/…</span> with your own path):</p>
 
             <div class="example-box">
-                <span class="example-label">使用示例 1 · 资源表批量处理 + 全流程构建</span>
-                <div class="example-text">「精简这个 <span class="path">/xxx/xxx/xxx.apk</span> 的多语言 string 配置，补充中英翻译并把默认语言换成日语，构建签名验证后装到手机上跑起来。」</div>
+                <span class="example-label">Example 1 · Batch resource-table processing + full build flow</span>
+                <div class="example-text">"Trim the multilingual string configurations of <span class="path">/xxx/xxx/xxx.apk</span>, add Chinese and English translations and change the default language to Japanese, then build, sign, verify, and install it on the phone and run it."</div>
             </div>
 
             <div class="example-box">
-                <span class="example-label">使用示例 2 · 界面改进 + 新增资源 + 图片打包</span>
-                <div class="example-text">「帮我优化 <span class="path">/xxx/xxx/xxx.apk</span>：在“复制注册码”按钮下面加个“测试”按钮，文字和点击弹的 Toast（hello，np mcp）都用 resources.arsc 资源引用，背景图用 <span class="path">/xxx/xxx.png</span> 打包成 drawable，改完编译签名自动装到手机上打开。」</div>
+                <span class="example-label">Example 2 · UI improvement + new resources + image packaging</span>
+                <div class="example-text">"Help me optimize <span class="path">/xxx/xxx/xxx.apk</span>: add a "Test" button below the "Copy registration code" button, with both the text and the Toast shown on click (hello, np mcp) using resources.arsc resource references, pack <span class="path">/xxx/xxx.png</span> into a drawable for the background image, then compile, sign, install on the phone and open it."</div>
             </div>
 
             <div class="example-box">
-                <span class="example-label">使用示例 3 · Dex 治理（瘦身向）</span>
-                <div class="example-text">「研究一下这个 <span class="path">/xxx/xxx/xxx.apk</span> 里某个历史遗留 SDK 的结构与引用关系：把已经不再使用的类批量清理、引用重写干净，再把包名重命名成规范形态，构建签名装回手机验证一切正常。」</div>
+                <span class="example-label">Example 3 · Dex governance (slimming)</span>
+                <div class="example-text">"Study the structure and reference relationships of a legacy SDK in <span class="path">/xxx/xxx/xxx.apk</span>: batch-clean the classes that are no longer used and rewrite references cleanly, then rename the package to a standard form, build, sign and install it back on the phone to verify everything works."</div>
             </div>
 
             <p class="intro-lead" style="margin-top:18px;">
-                然后？把本页地址配置进你的 MCP 客户端（如 Claude），说第一句话就行——
-                AI 会自己挑工具、走流程、装回手机验证，你只管验收。
+                And then? Configure this page's address in your MCP client (such as Claude) and say the first sentence —
+                the AI will pick tools, run the flow and install back on the phone to verify by itself; you just do the acceptance check.
             </p>
         </div>
 
-        <!-- ========== Part 1: 使用教程 ========== -->
+        <!-- ========== Part 1: Tutorial ========== -->
         <div class="card">
-            <h2>使用教程</h2>
-            <p style="margin-bottom:16px;">以 <a href="https://rikka-ai.com/download" target="_blank">RikkaHub</a> 为例，演示如何配置并使用 NP Manager 的 MCP 服务。<br>
-            RikkaHub 是一款简洁强大的安卓 AI 聊天客户端，支持 OpenAI、Google、Anthropic、DeepSeek 等主流 API 接口。</p>
+            <h2>Tutorial</h2>
+            <p style="margin-bottom:16px;">Using <a href="https://rikka-ai.com/download" target="_blank">RikkaHub</a> as an example, this shows how to configure and use the NP Manager MCP service.<br>
+            RikkaHub is a simple and powerful Android AI chat client that supports mainstream API providers such as OpenAI, Google, Anthropic and DeepSeek.</p>
 
                 <div class="step">
                     <div class="step-num">1</div>
                     <div class="step-content">
-                        <p><strong>下载并安装 RikkaHub</strong></p>
-                        <p>访问 <a href="https://rikka-ai.com/download" target="_blank">rikka-ai.com/download</a> 下载 APK 并安装到设备上；也可使用下面的便捷下载直链（arm64-v8a，无需去官网）。</p>
-                        <p><a href="http://normalplayer.top:8991/member/view/fileDownload/RikkaHub_3.1.1.apk" download style="display:inline-block;padding:8px 18px;border:1px solid #4a90d9;border-radius:6px;color:#4a90d9;text-decoration:none;font-weight:bold;">⬇ 便捷下载 RikkaHub 3.1.1（arm64-v8a）</a></p>
+                        <p><strong>Download and install RikkaHub</strong></p>
+                        <p>Visit <a href="https://rikka-ai.com/download" target="_blank">rikka-ai.com/download</a> to download the APK and install it on your device; you can also use the convenient direct download link below (arm64-v8a, no need to visit the official site).</p>
+                        <p><a href="http://normalplayer.top:8991/member/view/fileDownload/RikkaHub_3.1.1.apk" download style="display:inline-block;padding:8px 18px;border:1px solid #4a90d9;border-radius:6px;color:#4a90d9;text-decoration:none;font-weight:bold;">⬇ Convenient download: RikkaHub 3.1.1 (arm64-v8a)</a></p>
                     </div>
                 </div>
 
             <div class="step">
                 <div class="step-num">2</div>
                 <div class="step-content">
-                    <p><strong>添加 AI 提供商</strong></p>
-                    <p>打开 RikkaHub，点击左侧底部的<span class="code">设置</span>按钮，进入<span class="code">提供商</span>页面添加你使用的 AI 服务（如 DeepSeek、OpenAI 等），并设置好要使用的模型。</p>
+                    <p><strong>Add an AI provider</strong></p>
+                    <p>Open RikkaHub, tap the <span class="code">Settings</span> button at the bottom left, go to the <span class="code">Providers</span> page, add the AI service you use (such as DeepSeek, OpenAI, etc.), and set the model to use.</p>
                 </div>
             </div>
 
             <div class="step">
                 <div class="step-num">3</div>
                 <div class="step-content">
-                    <p><strong>配置 MCP 服务器</strong></p>
-                    <p>在 RikkaHub 设置中找到<span class="code">MCP 服务器</span>，添加一个新的 MCP：</p>
+                    <p><strong>Configure the MCP server</strong></p>
+                    <p>In the RikkaHub settings, find <span class="code">MCP Servers</span> and add a new MCP:</p>
                     <ul>
-                        <li>名称：<span class="code">NPMCP</span>（可自定义）</li>
-                        <li>启用：打开开关</li>
-                        <li>传输类型：选择 <span class="code">Streamable HTTP</span></li>
+                        <li>Name: <span class="code">NPMCP</span> (customizable)</li>
+                        <li>Enabled: turn the switch on</li>
+                        <li>Transport type: choose <span class="code">Streamable HTTP</span></li>
                     </ul>
                     <div class="img-wrap">                  
-                       <img src="./images/s3.jpg" alt="配置 MCP 服务器截图"/>
+                       <img src="./images/s3.jpg" alt="Screenshot: configuring the MCP server"/>
                     </div>
                 </div>
             </div>
@@ -491,19 +491,19 @@ $npLangFile = np_lang_content('mcp_help');
             <div class="step">
                 <div class="step-num">4</div>
                 <div class="step-content">
-                    <p><strong>启动 NP Manager MCP 服务</strong></p>
-                    <p>打开 NP Manager，通过左侧导航栏进入<span class="code">工具 → APK MCP</span>，点击<span class="code">启动服务</span>按钮。</p>
-                    <div class="highlight">服务启动后，点击局域网地址即可复制服务地址，格式如 <code>http://192.168.x.x:8787/mcp</code></div>
+                    <p><strong>Start the NP Manager MCP service</strong></p>
+                    <p>Open NP Manager, go to <span class="code">Tools → APK MCP</span> through the left navigation bar, and tap the <span class="code">Start service</span> button.</p>
+                    <div class="highlight">After the service starts, tap the LAN address to copy the service address, in a format like <code>http://192.168.x.x:8787/mcp</code></div>
                 </div>
             </div>
 
             <div class="step">
                 <div class="step-num">5</div>
                 <div class="step-content">
-                    <p><strong>填写服务地址</strong></p>
-                    <p>将上一步复制的地址粘贴到 RikkaHub MCP 配置中的<span class="code">服务地址</span>栏，然后保存。</p>
+                    <p><strong>Enter the service address</strong></p>
+                    <p>Paste the address copied in the previous step into the <span class="code">Service address</span> field of the RikkaHub MCP configuration, then save.</p>
                     <div class="img-wrap">                  
-                       <img src="./images/s5.jpg" alt="填写服务地址截图"/>
+                       <img src="./images/s5.jpg" alt="Screenshot: entering the service address"/>
                     </div>
                 </div>
             </div>
@@ -511,717 +511,717 @@ $npLangFile = np_lang_content('mcp_help');
             <div class="step">
                 <div class="step-num">6</div>
                 <div class="step-content">
-                    <p><strong>新建对话</strong></p>
-                    <p>返回 RikkaHub 主界面，点击<span class="code">新对话</span>，在下方选择你已配置好的模型。</p>
+                    <p><strong>Start a new conversation</strong></p>
+                    <p>Go back to the RikkaHub main screen, tap <span class="code">New chat</span>, and choose the model you have configured at the bottom.</p>
                 </div>
             </div>
 
             <div class="step">
                 <div class="step-num">7</div>
                 <div class="step-content">
-                    <p><strong>启用 MCP 工具并开始使用</strong></p>
-                    <p>在对话界面中，点击输入框旁边的<span class="code">+</span>号，选择<span class="code">MCP 服务器</span>，将 <span class="code">NPMCP</span> 设置为启用状态。</p>
-                    <div class="highlight">现在你可以在聊天中让 AI 助手调用 NP Manager 的 MCP 工具了！例如：<br>
-                    <em>「列出我手机里所有安装的应用」</em><br>
-                    <em>「帮我查看 /sdcard/Download/ 目录下的文件」</em><br>
-                    <em>「分析这个 APK 的权限和组件信息」</em></div>
+                    <p><strong>Enable MCP tools and start using them</strong></p>
+                    <p>In the chat screen, tap the <span class="code">+</span> next to the input box, choose <span class="code">MCP Servers</span>, and set <span class="code">NPMCP</span> to enabled.</p>
+                    <div class="highlight">Now you can ask the AI assistant in the chat to call NP Manager's MCP tools! For example:<br>
+                    <em>"List all the apps installed on my phone"</em><br>
+                    <em>"Show me the files in the /sdcard/Download/ directory"</em><br>
+                    <em>"Analyze the permissions and component information of this APK"</em></div>
                     <div class="step-images">                  
-                       <img src="./images/s7-1.jpg" alt="启用 MCP 步骤 1"/>
-                       <img src="./images/s7-2.jpg" alt="启用 MCP 步骤 2"/>     
-                       <img src="./images/s7-3.jpg" alt="启用 MCP 步骤 3"/>    
+                       <img src="./images/s7-1.jpg" alt="Enable MCP, step 1"/>
+                       <img src="./images/s7-2.jpg" alt="Enable MCP, step 2"/>
+                       <img src="./images/s7-3.jpg" alt="Enable MCP, step 3"/>
                     </div>
                 </div>
             </div>
 
             <div class="divider">· · ·</div>
 
-            <h3>小提示</h3>
+            <h3>Tips</h3>
             <ul>
-                <li>确保手机和 AI 客户端在同一局域网内，或在手机上开放端口映射</li>
-                <li>MCP 服务支持多个客户端同时连接，每个客户端有独立的会话</li>
-                <li>若服务地址变更，只需在 RikkaHub 中更新地址即可</li>
-                <li>可在 MCP 对话框中设置端口和最大会话保留数量</li>
-                <li>服务使用前台通知与 CPU WakeLock 保持运行，不申请 Wi-Fi 控制权限；局域网连接不稳定时请手动关闭 Wi-Fi 休眠，并将 NP Manager 加入电池优化白名单</li>
-                <li>压缩、签名、APK 对比等长任务仍受 MCP 客户端工具超时限制；服务日志会记录 requestId、工具名与耗时，便于定位中断原因</li>
-                <li>偶发"连接被拒绝 / Failed to connect"类报错多为服务进程瞬断或手机休眠断网：会话与未提交的编辑都保存在磁盘上，服务恢复后重开同一 APK 即可继续，不会丢工作；热更新/手动重启服务期间出现短暂连接拒绝属预期行为，重连后原样重试即可</li>
+                <li>Make sure the phone and the AI client are on the same LAN, or set up port forwarding on the phone</li>
+                <li>The MCP service supports multiple clients connecting at the same time, each with its own independent session</li>
+                <li>If the service address changes, just update the address in RikkaHub</li>
+                <li>You can set the port and the maximum number of retained sessions in the MCP dialog</li>
+                <li>The service stays alive using a foreground notification and a CPU WakeLock, and does not request Wi-Fi control permission; if the LAN connection is unstable, manually disable Wi-Fi sleep and add NP Manager to the battery-optimization whitelist</li>
+                <li>Long tasks such as compression, signing and APK comparison are still subject to the MCP client's tool timeout; the service log records the requestId, tool name and duration to help locate the cause of an interruption</li>
+                <li>Occasional "Connection refused / Failed to connect" errors are mostly caused by a momentary drop of the service process or the phone sleeping and cutting the network: sessions and uncommitted edits are saved on disk, so after the service recovers just reopen the same APK and continue without losing work; brief connection refusals during a hot update or manual service restart are expected — after reconnecting, simply retry as-is</li>
             </ul>
         </div>
 
-        <!-- ========== Part 2: 工具介绍 ========== -->
+        <!-- ========== Part 2: Tool overview ========== -->
         <div class="card">
-            <h2>可用工具一览</h2>
-            <p style="margin-bottom:16px;">NP Manager MCP 服务提供了以下工具，AI 助手可以在对话中直接调用：</p>
+            <h2>Available tools</h2>
+            <p style="margin-bottom:16px;">The NP Manager MCP service provides the following tools, which the AI assistant can call directly in a conversation:</p>
 
             <div class="tool-grid">
-                <nav class="group-nav" id="group-nav"><a href="#grp-1" data-target="grp-1">打开应用</a><a href="#grp-2" data-target="grp-2">查看分析</a><a href="#grp-3" data-target="grp-3">内容编辑</a><a href="#grp-4" data-target="grp-4">Dex 操作</a><a href="#grp-5" data-target="grp-5">SO 库</a><a href="#grp-6" data-target="grp-6">构建装机</a><a href="#grp-7" data-target="grp-7">会话管理</a><a href="#grp-8" data-target="grp-8">文件通用</a><a href="#grp-9" data-target="grp-9">辅助</a></nav>
+                <nav class="group-nav" id="group-nav"><a href="#grp-1" data-target="grp-1">Open app</a><a href="#grp-2" data-target="grp-2">Inspect &amp; analyze</a><a href="#grp-3" data-target="grp-3">Content editing</a><a href="#grp-4" data-target="grp-4">Dex operations</a><a href="#grp-5" data-target="grp-5">SO libraries</a><a href="#grp-6" data-target="grp-6">Build &amp; install</a><a href="#grp-7" data-target="grp-7">Session management</a><a href="#grp-8" data-target="grp-8">General files</a><a href="#grp-9" data-target="grp-9">Helpers</a></nav>
                 <div class="tool-group" id="grp-1">
-                <div class="tool-group-title">第一步 · 打开应用<small>处理任何 APK 都从这里开始</small><span class="chev" aria-hidden="true"></span></div>
+                <div class="tool-group-title">Step 1 · Open the app<small>Every APK job starts here</small><span class="chev" aria-hidden="true"></span></div>
                     <div class="tool-group-body">
                 <div class="tool-item">
                     <div class="tool-name">np_apk_open</div>
-                    <div class="tool-desc">打开 APK 建立工作区，先准备类列表再后台预热搜索；可查看排队原因，切换 APK 会保留旧工作区和未保存的编辑。XML 解码缓存状态如实分三档：没扫过、扫了一部分、已扫完——扫完也会点名解码失败的条目并给名单，纯文本 XML 按文本参与搜索，绝不把没覆盖到说成 100% 覆盖。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Opens an APK and creates a workspace; prepares the class list first, then warms up search in the background. Shows queueing reasons; switching APKs keeps the old workspace and its unsaved edits. The XML decode-cache status is reported honestly in three states: not scanned, partially scanned, fully scanned — even when fully scanned it names entries that failed to decode and lists them; plain-text XML takes part in search as text, and coverage that was not reached is never claimed as 100%.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_list_available_apks</div>
-                    <div class="tool-desc">查找可用 APK，同名构建产物会分组显示；可预览清理候选，删除前仍须逐项核对。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Finds available APKs; build outputs with the same name are grouped, and cleanup candidates can be previewed, though every item still has to be checked before deleting.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_device_pull_apk</div>
-                    <div class="tool-desc">把手机上已装的应用提取成 APK 文件。想研究已装应用的第一步；响应带总耗时和每个文件的耗时，大包等待心里有数。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Extracts an installed app from the phone into an APK file. The first step for studying an installed app; the response includes total time and per-file time, so you know what to expect with large packages.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_edit_open</div>
-                    <div class="tool-desc">开启一个编辑会话，之后所有修改都在会话里进行，不影响源 APK。有历史遗留会话时会提示怎么清理。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Starts an editing session; all later changes happen inside the session and do not affect the source APK. If stale sessions exist, it tells you how to clean them up.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_close</div>
-                    <div class="tool-desc">删除用完的临时工作区；先停止资源和代码引用预热，仍在忙时保留目录并提示稍后重试，历史工作区不受影响。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Deletes a temporary workspace that is no longer needed; first stops resource and code-reference warm-up, and if still busy it keeps the directory and asks you to retry later. Historical workspaces are not affected.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_release_cache</div>
-                    <div class="tool-desc">内存紧张时释放某个工作区占用的缓存，不用关闭工作区；想保留资源解码结果可选软释放，之后读取不重付解析成本。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Releases the cache held by a workspace when memory is tight, without closing the workspace; to keep resource decode results you can choose a soft release, so later reads do not pay the parsing cost again.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-10-07</span>
                 </div>
                     </div>
                 </div>
                 <div class="tool-group" id="grp-2">
-                <div class="tool-group-title">先看懂它 · 查看与分析<small>信息、权限、代码、资源，全面体检</small><span class="chev" aria-hidden="true"></span></div>
+                <div class="tool-group-title">Understand it first · Inspect &amp; analyze<small>Info, permissions, code, resources — a full check-up</small><span class="chev" aria-hidden="true"></span></div>
                     <div class="tool-group-body">
                 <div class="tool-item">
                     <div class="tool-name">np_get_apk_info</div>
-                    <div class="tool-desc">看一个 APK 的基本档案：包名、版本、大小、权限、组件。拿到 APK 先摸底就用它。.apks/.xapk/.apkm 读包内主 APK。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Shows an APK's basic profile: package name, version, size, permissions, components. Use it to get a first overview of any APK. For .apks/.xapk/.apkm it reads the main APK inside the package.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_manifest</div>
-                    <div class="tool-desc">看应用的“说明书”：权限、启动页、各组件声明。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Reads the app's "manual": permissions, launcher activity and all component declarations.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_list</div>
-                    <div class="tool-desc">列出 APK 里的类、文件和资源；工作区或会话失效时提示重新打开，精简输出也保留完整错误，读取基线时提醒会话修改未包含。资源名被混淆时按 0x 开头的资源 id 前缀（如 0x7f08）查，零结果会给出替代查法。看包内文件时可传 fields 只要 name/size 等少数字段，分页响应能小一半以上。新增“文本条目”视图：按文件内容筛出真正能当文本读的条目并给出探测编码（UTF-8 优先，其次 GBK/GB18030），res 下的二进制 XML、资源表和 dex 不会混进来，挑可编辑文件不必逐个试读。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Lists classes, files and resources in the APK; when the workspace or session has expired it prompts you to reopen, and even the compact output keeps the full error; when reading the baseline it reminds you that session edits are not included. When resource names are obfuscated, look them up by resource-id prefix starting with 0x (such as 0x7f08); a zero-result query suggests alternatives. When listing files in the package you can pass fields to request only a few fields such as name/size, which makes paged responses more than half as small. New "text entries" view: filters entries by file content to those that can really be read as text and gives the detected encoding (UTF-8 first, then GBK/GB18030); binary XML under res, the resource table and dex do not get mixed in, so you do not have to try-read files one by one when picking editable files.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_search</div>
-                    <div class="tool-desc">搜索 APK 里的代码、资源和 SO 符号；大包首次预热与索引错峰，内存不足时提供失败阶段和重试建议。smali 正则支持 ^/$ 行首行尾锚定。搜 XML 布局冷态有扫描预算：超时返回 partial 和覆盖率，0 命中会明说“覆盖不完整”，按提示原样重跑即可续扫收敛；传“不限预算”一次拿全量，冷态大包自动转后台任务（返回任务号、耗时估算区间和实时解码进度），不会卡到客户端超时。查看单个布局文件不用等预热——按需只解那一个条目，毫秒级返回。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Searches code, resources and SO symbols in the APK; for large packages the first warm-up and indexing are staggered, and when memory is insufficient it reports the failed stage and retry advice. Smali regex supports ^/$ line-start/line-end anchors. Searching XML layouts from a cold state has a scan budget: on timeout it returns partial results and coverage, a 0-hit result states plainly "coverage incomplete", and re-running as prompted continues the scan until it converges; pass "unlimited budget" to get everything at once, and a cold large package is automatically turned into a background task (returning a task id, an estimated time range and live decode progress), so it never hangs until the client times out. Viewing a single layout file does not need to wait for warm-up — only that one entry is decoded on demand, returning in milliseconds.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_native_prewarm_status</div>
-                    <div class="tool-desc">分别查看 SO 字符串和符号预热的排队、进度及失败数量，便于排查首次搜索较慢的问题；查看进度不会启动任务。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Separately shows the queue, progress and failure counts of SO string and symbol warm-up, to help troubleshoot slow first searches; checking progress does not start any task.</div>
+                    <span class="tool-tag">Read-only</span>
                     <span class="tool-birth">2026-10-16</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_outline_class</div>
-                    <div class="tool-desc">看一个类里有哪些方法和字段；必须传 dex_class locator，误传 className 会明确提示正确写法。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Shows which methods and fields a class has; the dex_class locator is required, and passing className by mistake gives a clear hint with the correct form.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_read_text</div>
-                    <div class="tool-desc">读取 APK 里的代码、布局和文本，编辑前先读它；默认紧凑档（教育说明折叠为短标记，传 compact=false 取回完整解释），基线读取会提示未包含会话修改。GBK 等非 UTF-8 文本文件传 encoding 即可正确显示（编码探测 UTF-8 优先，非 UTF-8 才按 GBK/GB18030 报，探测不出仍按 UTF-8 展示并提示疑似乱码）；这类文件不能按文本改，需用按字节写回。响应同时给文本域和字节域两个版本号，避免传错工具。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Reads code, layouts and text in the APK; read before editing. Defaults to a compact mode (educational notes are collapsed into short markers; pass compact=false for the full explanation), and baseline reads warn that session edits are not included. For non-UTF-8 text files such as GBK, pass encoding to display them correctly (detection prefers UTF-8 and reports GBK/GB18030 only for non-UTF-8; if detection fails it still shows UTF-8 with a suspected-garbled warning); such files cannot be edited as text and must be written back byte-wise. The response gives both a text-domain and a byte-domain version number, to avoid passing the wrong tool.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_read_resource</div>
-                    <div class="tool-desc">读取资源当前值和引用链；支持单条或批量读取，默认紧凑档，存在编辑会话时标明基线风险，参数填错会指出具体位置。图标等二进制文件资源直接返回其在包内的文件路径（rawValueFallback 标记），可直接拿去抽取；variant 传 * 一次拿齐全部语言/密度变体的值。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Reads a resource's current value and reference chain; supports single or batch reads, defaults to compact mode, flags baseline risk when an editing session exists, and points to the exact location when a parameter is wrong. Binary file resources such as icons directly return their file path inside the package (marked rawValueFallback), ready for extraction; pass variant as * to get the values of all language/density variants at once.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_read_resource_tree</div>
-                    <div class="tool-desc">浏览资源类型和语言配置，按类型筛选保持折叠；展开后复制准确配置路径，重复的基线风险说明会精简。展开视图下单个类型默认最多列 20 个配置节点（多语言/多密度包不再撑满响应），超出部分在类型节点上给出总数和剩余入口，传 configLimit 可调整或设 0 取全量。窗口读取的 entryOffset 是匹配条目内的跳过数，越界会明确报错并给出按 id 直取的替代路径。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Browses resource types and language configurations, filtered by type and kept collapsed; after expanding, copy the exact configuration path, and repeated baseline-risk notes are condensed. In the expanded view each type lists at most 20 configuration nodes by default (multi-language / multi-density packages no longer fill the response), the type node shows the total and the remaining entry point for the excess, and passing configLimit adjusts it or 0 fetches everything. entryOffset for windowed reads is the number of skipped matching entries; out-of-range values give a clear error and an alternative path for fetching by id.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_read_bytes</div>
-                    <div class="tool-desc">读 APK 内文件的原始字节，核对二进制内容时用。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Reads the raw bytes of a file in the APK; use it to verify binary content.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_signature</div>
-                    <div class="tool-desc">看应用是谁签的名、用的什么证书、有没有被二次打包。.apks/.xapk/.apkm 同样读取包内主 APK。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Shows who signed the app, which certificate was used, and whether it has been repackaged. For .apks/.xapk/.apkm it likewise reads the main APK inside the package.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_entry_type</div>
-                    <div class="tool-desc">识别 APK 里某个文件到底是什么格式（zip/png/dex/arsc/json/prof 等，按文件头判断，不看扩展名）。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Identifies what format a file in the APK really is (zip/png/dex/arsc/json/prof, etc., judged by file header, not by extension).</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_diff</div>
-                    <div class="tool-desc">对比两个 APK 差在哪：类、方法、文件逐项列差异，改完前后对比用它。注意结果按新增/删除/修改分类展示，看修改要按提示切换类别；大包比 dex 可以传 dexEntries 只比变更的 dex（构建响应里直接给名单），全量太慢时开后台模式跑完再取结果。diffType=so 只读对比原生库：两侧可以是独立 ELF 或压缩包内精确条目（entryA/entryB 区分大小写、不自动挑第一个 SO），分别给出文件字节、结构、函数三个独立结论与分域覆盖；函数只比较符号确认且 size 完整映射到可执行字节的范围，零 size/重名/未知范围一律标"待核实"，不会假装相同。压缩包+独立文件混比也支持。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Compares two APKs: lists differences in classes, methods and files one by one; use it to compare before and after changes. Note that results are grouped by added/deleted/modified, so switch categories as prompted to see modifications; for large packages you can pass dexEntries to compare only the changed dex files (the build response gives the list directly), and if a full comparison is too slow use background mode and fetch the result afterwards. diffType=so is a read-only comparison of native libraries: each side can be a standalone ELF or an exact entry inside an archive (entryA/entryB are case-sensitive and never auto-pick the first SO), giving three independent conclusions — file bytes, structure and functions — with per-domain coverage; functions are compared only within ranges where the symbol is confirmed and size maps completely to executable bytes, and zero-size / duplicate-name / unknown-range cases are always marked "to be verified", never pretended identical. Mixed comparison of an archive and a standalone file is also supported.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_so_diff_read</div>
-                    <div class="tool-desc">读取 np_apk_diff diffType=so 得到的 comparisonId：可按域/分类/搜索词翻页，按 itemId 看元信息、十六进制字节或函数汇编（有界窗口），用完 close 释放。结果绑定当前 MCP 会话，15 分钟无访问或 2 小时后失效；翻页走同一份快照，不重跑分析。跨架构时结构/依赖/符号/字节仍可读，函数域明确标"不可比"。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Reads the comparisonId obtained from np_apk_diff diffType=so: page by domain/category/search term, and use itemId to view metadata, hex bytes or function assembly (bounded window); call close when finished to release it. Results are bound to the current MCP session and expire after 15 minutes without access or after 2 hours; paging uses the same snapshot and does not rerun the analysis. Across architectures, structure/dependencies/symbols/bytes remain readable, while the function domain is clearly marked "not comparable".</div>
+                    <span class="tool-tag">Read-only</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_xref_resource</div>
-                    <div class="tool-desc">查一个资源在哪里定义、被哪里使用；文件型资源会列出各语言或屏幕配置对应的实际文件路径。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Finds where a resource is defined and where it is used; for file-type resources it lists the actual file path for each language or screen configuration.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                     </div>
                 </div>
                 <div class="tool-group" id="grp-3">
-                <div class="tool-group-title">动手修改 · 内容编辑<small>改代码、改文案、换图、加删文件</small><span class="chev" aria-hidden="true"></span></div>
+                <div class="tool-group-title">Hands-on changes · Content editing<small>Edit code, edit copy, swap images, add and delete files</small><span class="chev" aria-hidden="true"></span></div>
                     <div class="tool-group-body">
                 <div class="tool-item">
                     <div class="tool-name">np_apk_edit_text</div>
-                    <div class="tool-desc">修改 APK 会话里的代码和布局文本，支持按文字、行和元素定位；先读取再编辑，参数错误时整批拒绝，避免误删内容。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Modifies code and layout text in an APK session, supporting targeting by text, line and element; read first, then edit, and when a parameter is wrong the whole batch is rejected to avoid deleting content by mistake.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_read_java</div>
-                    <div class="tool-desc">把 APK 类的 Smali 转成 Java 方便阅读；转不出来时自动退回 Smali 伪代码视图（默认折叠 .line 调试噪音，需要原始视图传 includeLineInfo=true）。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Converts an APK class's Smali to Java for easier reading; if conversion fails it automatically falls back to a Smali pseudo-code view (.line debug noise is collapsed by default; pass includeLineInfo=true for the raw view).</div>
+                    <span class="tool-tag">Read-only</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_edit_resource</div>
-                    <div class="tool-desc">改资源表：字符串、样式、多语言配置的增删改都在这里；一次可批量多条，失败整批回滚不会改一半；批量前可先试运行预览逐条增删改名单。克隆语言配置支持各国语言代码，不支持的语言码会说明原因，可顺手排除指定条目，改写克隆配置时直接给单条目即可；批量删除有确认门槛，整段替换时少提交的条目会在顶层醒目列出。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Edits the resource table: adding, deleting and changing strings, styles and multi-language configurations all happen here; many entries can be batched in one call, and on failure the whole batch is rolled back so nothing is half-changed; before a batch you can do a trial run to preview the per-entry add/delete/rename list. Cloning language configurations supports language codes of all countries, unsupported codes come with an explanation, specified entries can be excluded along the way, and when rewriting a cloned configuration a single entry is enough; batch deletion has a confirmation threshold, and when replacing a whole section, entries that were left out are listed prominently at the top level.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_common_edit</div>
-                    <div class="tool-desc">一句话改应用名、版本号、图标这类设置项；写完自动读回校验，不存在假成功。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Changes settings such as the app name, version number and icon in one sentence; after writing it automatically reads back to verify, so there is no false success.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_edit_package_name</div>
-                    <div class="tool-desc">改应用的包名（身份标识）。测试时要同时装多个版本时用。旧包名在 Manifest 里的逐处残留（文件、行号、属性）会一并列出，不用再手动全文搜。想直接来一个与原包名无关的随机包名时，把“随机包名”开关打开即可（生成的包名同样合法，Android 5 以上可用）。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Changes the app's package name (its identity). Use it when you need several versions installed side by side for testing. Every leftover of the old package name in the Manifest (file, line number, attribute) is listed together, so you do not need to search the full text manually. To get a random package name unrelated to the original, just turn on the "random package name" switch (the generated name is equally valid, usable on Android 5 and above).</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_patch_bytes</div>
-                    <div class="tool-desc">插入、删除或替换 APK 内文件字节，可先预览；写入后核对完整内容，失败时恢复，回滚失败会明确提示。版本号要用字节域（read_bytes 或 read_text 的 byteTargetVersion），传文本域会明确报错并给出正确值。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Inserts, deletes or replaces bytes of a file inside the APK, with an optional preview; after writing, the full content is verified and restored on failure, and a failed rollback is reported explicitly. The version number must come from the byte domain (read_bytes or the byteTargetVersion of read_text); passing the text domain gives a clear error with the correct value.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_write_entry_bytes</div>
-                    <div class="tool-desc">一次调用直接把整个文件内容写进 APK：给十六进制或 base64 字节即可，GBK 等非 UTF-8 文本、小二进制文件都不用再落临时文件；写入有事务校验，失败会回滚。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Writes an entire file into the APK in a single call: just provide hex or base64 bytes, so non-UTF-8 text such as GBK and small binary files no longer need a temporary file; the write has transactional verification and rolls back on failure.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-10-23</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_add_files</div>
-                    <div class="tool-desc">往 APK 里添加新文件；替换已有文件时会回显被覆盖内容的旧大小、旧版本和旧 CRC32，便于事后审计。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Adds new files to the APK; when replacing an existing file it echoes the old size, old version and old CRC32 of the overwritten content, for later auditing.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_add_drawable</div>
-                    <div class="tool-desc">把一张图片一键做成应用里的图片资源。加图标、换背景用它。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Turns an image into an image resource in the app in one step. Use it to add an icon or change a background.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-28</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_delete_files</div>
-                    <div class="tool-desc">从 APK 里删掉文件；删的是会话新注册图片资源指向的文件时，资源注册会一并清掉。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Deletes files from the APK; when the deleted file is one that an image resource newly registered in the session points to, the resource registration is cleared as well.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_extract_files</div>
-                    <div class="tool-desc">从 APK 里把文件导出到手机存储。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Exports files from the APK to phone storage.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                     </div>
                 </div>
                 <div class="tool-group" id="grp-4">
-                <div class="tool-group-title">Dex 代码级操作<small>类的增删改查与重命名</small><span class="chev" aria-hidden="true"></span></div>
+                <div class="tool-group-title">Dex code-level operations<small>Add, delete, change, query and rename classes</small><span class="chev" aria-hidden="true"></span></div>
                     <div class="tool-group-body">
                 <div class="tool-item">
                     <div class="tool-name">np_apk_dex_stats</div>
-                    <div class="tool-desc">看应用代码规模：多少类、多少方法、怎么分布；多个 classes.dex 按自然编号顺序展示，重复查询会复用内容版本缓存。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Shows the code scale of the app: how many classes, how many methods and how they are distributed; multiple classes.dex files are shown in natural numeric order, and repeated queries reuse the content-version cache.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_dex_xref</div>
-                    <div class="tool-desc">查“谁在用这个类或方法”，删改代码前先看影响范围；PUA 字符等 Unicode 混淆类名同样支持。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Finds "who uses this class or method"; check the impact scope before deleting or changing code; Unicode-obfuscated class names such as PUA characters are also supported.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-29</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_dex_patch_instructions</div>
-                    <div class="tool-desc">按指令位置修改代码，支持一次修改多处；符合条件时可快速构建，否则会说明原因并使用完整构建。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Modifies code by instruction position, supporting several changes at once; when conditions allow it builds quickly, otherwise it explains why and uses a full build.</div>
+                    <span class="tool-tag destructive">Write</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_dex_delete_classes</div>
-                    <div class="tool-desc">批量删除不需要的类，可以按包名整批删。删除前会预演影响面，连"改名前旧引用"这类隐蔽的悬空引用也能追到，构建体检还会再拦一道。</div>
-                    <span class="tool-tag">写入</span>
+                    <div class="tool-desc">Batch-deletes unneeded classes, and can delete a whole package at once. Before deleting it rehearses the impact, and can even trace hidden dangling references such as "old references from before a rename"; the build health check blocks once more.</div>
+                    <span class="tool-tag">Write</span>
                         <span class="tool-birth">2026-09-29</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_dex_add_class</div>
-                    <div class="tool-desc">往应用里加一个新类；结果里带每个新类的 classTargetVersion，后续编辑该类直接用。不指定落点时会自动挑代价最小的放法，大包不会为加一个类重编整个 dex；大包首次添加会自动转后台跑完再通知，不用盯着等。</div>
-                    <span class="tool-tag">写入</span>
+                    <div class="tool-desc">Adds a new class to the app; the result carries each new class's classTargetVersion, to be used directly when editing that class later. When no placement is specified it automatically chooses the cheapest one, so a large package does not recompile an entire dex just to add one class; the first add on a large package automatically goes to the background and notifies when done, so no need to watch it.</div>
+                    <span class="tool-tag">Write</span>
                         <span class="tool-birth">2026-09-29</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_dex_create</div>
-                    <div class="tool-desc">新建一个 dex 代码文件。</div>
-                    <span class="tool-tag">写入</span>
+                    <div class="tool-desc">Creates a new dex code file.</div>
+                    <span class="tool-tag">Write</span>
                         <span class="tool-birth">2026-09-29</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_dex_rename_class</div>
-                    <div class="tool-desc">给一个类改名，所有用到它的地方自动同步。</div>
-                    <span class="tool-tag">写入</span>
+                    <div class="tool-desc">Renames a class; every place that uses it is synchronized automatically.</div>
+                    <span class="tool-tag">Write</span>
                         <span class="tool-birth">2026-09-29</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_dex_rename_package</div>
-                    <div class="tool-desc">整个包名批量改名，所有引用自动同步。大包预览或正式重命名都自动转后台任务，随时可取消；首次的耗时预估偏保守，跑过一次后按实测自动校准。</div>
-                    <span class="tool-tag">写入</span>
+                    <div class="tool-desc">Batch-renames an entire package; all references are synchronized automatically. For large packages, both the preview and the actual rename automatically become background tasks that can be cancelled at any time; the first time estimate is conservative and is calibrated automatically from the measured run after one run.</div>
+                    <span class="tool-tag">Write</span>
                         <span class="tool-birth">2026-09-29</span>
                 </div>
                     </div>
                 </div>
                 <div class="tool-group" id="grp-5">
-                <div class="tool-group-title">Native（SO 库）<small>原生代码的分析与修改</small><span class="chev" aria-hidden="true"></span></div>
+                <div class="tool-group-title">Native (SO libraries)<small>Analysis and modification of native code</small><span class="chev" aria-hidden="true"></span></div>
                     <div class="tool-group-body">
                 <div class="tool-item">
                     <div class="tool-name">np_apk_native_inspect</div>
-                    <div class="tool-desc">分析 SO 原生库的整体结构：架构、节数、依赖哪些库。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Analyzes the overall structure of an SO native library: architecture, number of sections, which libraries it depends on.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_native_read_items</div>
-                    <div class="tool-desc">列出 SO 库里的函数、符号、依赖等明细。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Lists details of an SO library such as functions, symbols and dependencies.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_native_map_address</div>
-                    <div class="tool-desc">把一个或多个 SO 地址和文件位置互相换算。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Converts one or more SO addresses to and from file offsets.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_native_disassemble</div>
-                    <div class="tool-desc">把 SO 里的机器码翻译成汇编指令，可按地址或符号名定位；地址错位或指令模式冲突时会明确提示。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Translates machine code in an SO into assembly instructions, locating by address or symbol name; misaligned addresses or conflicting instruction modes are reported explicitly.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_native_xref</div>
-                    <div class="tool-desc">查 SO 里谁引用了某个精确字节地址或符号，既可查代码也可查数据；不同架构的指令模式不能混用。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Finds who in an SO references an exact byte address or symbol, covering both code and data; instruction modes of different architectures cannot be mixed.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_native_function_cfg</div>
-                    <div class="tool-desc">查看 SO 函数的执行流程，识别返回、分支和间接调用；可按正确对齐的地址或函数符号定位。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Shows the execution flow of an SO function, identifying returns, branches and indirect calls; locate by a correctly aligned address or a function symbol.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_native_pseudocode</div>
-                    <div class="tool-desc">把 native 函数翻译成人能读的伪代码，方便看懂逻辑；只能看不能改，改动用补丁工具。个别复杂写法可能渲染失真，存疑时用反汇编交叉核对。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Translates a native function into human-readable pseudo-code to help understand the logic; view-only, use the patch tools to make changes. Some complex constructs may render inaccurately; cross-check with the disassembly when in doubt.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-10-06</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_native_patch_instructions</div>
-                    <div class="tool-desc">修改 ARM、Thumb、ARM64、x86 和 x64 的 SO 汇编指令，可指定 CPU 扩展；与界面共用校验，先开启编辑会话。</div>
-                    <span class="tool-tag">写入</span>
+                    <div class="tool-desc">Modifies SO assembly instructions for ARM, Thumb, ARM64, x86 and x64, with an optional CPU extension; shares validation with the UI; start an editing session first.</div>
+                    <span class="tool-tag">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_native_patch_string</div>
-                    <div class="tool-desc">修改 SO 中的字符串，保留原始地址并核对完整字节范围。短值以空字符补齐，可能覆盖换行时会提醒。</div>
-                    <span class="tool-tag">写入</span>
+                    <div class="tool-desc">Modifies strings in an SO, keeping the original address and verifying the full byte range. Short values are padded with null characters, and a warning is given when a newline might be overwritten.</div>
+                    <span class="tool-tag">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                     </div>
                 </div>
                 <div class="tool-group" id="grp-6">
-                <div class="tool-group-title">构建与装机<small>体检、打包、签名、安装、启动</small><span class="chev" aria-hidden="true"></span></div>
+                <div class="tool-group-title">Build &amp; install<small>Health check, packaging, signing, installing, launching</small><span class="chev" aria-hidden="true"></span></div>
                     <div class="tool-group-body">
                 <div class="tool-item">
                     <div class="tool-name">np_apk_edit_check</div>
-                    <div class="tool-desc">打包前检查资源、代码和残留引用，给出通过与否，并预测默认选项下的代码补丁路径；实际执行结果在构建后查看。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Before packaging, checks resources, code and leftover references, gives a pass/fail result, and predicts the code patch path under the default options; the actual execution result is viewed after the build.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_session_diff</div>
-                    <div class="tool-desc">改完先对账：一次看清这个会话相对原包改了哪些类、哪些方法、哪里改的，so 里的二进制补丁也算数，不用先打包再比对；没实际改动也会明说。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Reconcile after editing: see at a glance which classes and methods this session changed relative to the original package and where, binary patches in .so files count too, with no need to package and compare first; if nothing was actually changed it says so plainly.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-10-09</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_verify_dex</div>
-                    <div class="tool-desc">检查 APK 代码的静态风险并可结合系统校验，逐类处理以降低内存峰值；未完成的检查会明确标记，不能当作整包通过。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Checks the static risks of the APK's code and can combine this with system verification, handling class by class to lower peak memory; unfinished checks are explicitly marked and must not be taken as the whole package passing.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-28</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_verify_status</div>
-                    <div class="tool-desc">查看后台任务进度和结果，也能中途叫停；索引任务可查看排队原因和处理阶段，失败时保留具体原因和修复建议。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Shows the progress and result of background tasks, and can also stop them midway; for index tasks you can view the queueing reason and processing stage, and on failure the specific reason and repair advice are kept.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-29</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_build</div>
-                    <div class="tool-desc">把会话修改打包并签名，显示实际补丁路径或重编码原因；可单次跳过自动清理，清理时保护刚生成的 APK。传 outputPath 可直接把产物放进目标目录，省一次复制；构建内置全部门禁，成功产出即权威结论，不需要再跑一次编辑检查。历史失败只统计真实写入失败，参数填错或编码/版本守卫拦截不计入。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Packages and signs the session's changes, showing the actual patch path or the reason for re-encoding; automatic cleanup can be skipped for a single run, and when cleaning, the freshly generated APK is protected. Pass outputPath to put the product directly into the target directory, saving a copy; the build includes all gates, so a successful output is the authoritative conclusion and there is no need to run an edit check again. Historical failures count only real write failures; wrong parameters or blocks by encoding/version guards are not counted.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_build_plan</div>
-                    <div class="tool-desc">构建前查看改动、检查结果和建议；可预览自动清理候选，预览不会删除文件或修改偏好。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Before building, shows the changes, check results and suggestions; automatic-cleanup candidates can be previewed, and previewing does not delete files or change preferences.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-10-01</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_sign_apk</div>
-                    <div class="tool-desc">给 APK 签名，装手机必须有签名；构建完想换签名时用。.apks/.xapk/.apkm 会统一重签内部 APK 后再打包。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Signs the APK — a signature is required to install it on a phone; use it when you want to change the signature after a build. For .apks/.xapk/.apkm the inner APKs are all re-signed before being packaged again.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_install</div>
-                    <div class="tool-desc">安装或重装 APK，系统确认框需要人工处理；结果保留安装前后状态及任务关联，无法确认时明确说明。可以直接装 .apks/.xapk/.apkm 分包。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Installs or reinstalls an APK; the system confirmation dialog needs manual handling; the result keeps the before/after install state and task association, and says so explicitly when it cannot be confirmed. Split packages .apks/.xapk/.apkm can be installed directly.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_launch</div>
-                    <div class="tool-desc">启动已安装应用并核对前台；若启动输出明确提示系统限制，会附上依据和排查建议。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Launches an installed app and verifies the foreground; if the launch output clearly indicates a system restriction, it attaches the evidence and troubleshooting advice.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_device_display_open</div>
-                    <div class="tool-desc">在后台虚拟屏打开应用，主屏继续给你用。需要 Root 或 Shizuku，以及 Android 11 或更高。Shizuku 为 root 时另起宿主，不改它的 uid。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Opens an app on a background virtual display while the main screen stays usable. Requires Root or Shizuku and Android 11 or higher. When Shizuku runs as root, a separate host is started and its uid is not changed.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-11-18</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_device_display_close</div>
-                    <div class="tool-desc">关闭虚拟副屏，并把被挪走的应用送回主屏。送不回去时保持副屏不关，避免丢掉正在用的任务。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Closes the virtual secondary display and returns moved apps to the main screen. If they cannot be returned, the secondary display is kept open to avoid losing a task in use.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-11-18</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_device_display_action</div>
-                    <div class="tool-desc">在已打开的虚拟副屏上点击、滑动、按键或输入。失败不会落到主屏。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Taps, swipes, presses keys or types on an open virtual secondary display. Failures never fall back to the main screen.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-11-18</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_device_screenshot</div>
-                    <div class="tool-desc">截取手机当前屏幕保存成图片；可指定等某个应用在前台再截，抓错应用会明确警告。截屏瞬间前台不是目标应用时，图片默认改存为"路径+.mismatch"，避免拿别的应用截图冒充目标证据（响应里 savedTo/capturedPackage 标明真实文件和实际抓到的包名，captureOnMismatch=true 可恢复旧行为）。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Captures the phone's current screen to an image; you can specify waiting for an app to be in the foreground before capturing, and capturing the wrong app gives a clear warning. When the foreground is not the target app at the moment of capture, the image is saved as "path+.mismatch" by default, to avoid using another app's screenshot as evidence for the target (savedTo/capturedPackage in the response show the real file and the package actually captured; captureOnMismatch=true restores the old behavior).</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-30</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_device_status</div>
-                    <div class="tool-desc">一键查看 Root、Shizuku 等后端是否可用、有哪些能力；设备情况不明时先调它。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Shows in one step whether backends such as Root and Shizuku are available and which capabilities exist; call it first when the device situation is unclear.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-10-03</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_device_ui_dump</div>
-                    <div class="tool-desc">抓取当前页面控件树，让 AI 看懂界面上有什么；指定包名时只返回该应用的控件，避免混入别的应用界面；无 Root/Shizuku 时不可用。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Captures the current page's widget tree so the AI can understand what is on the screen; when a package name is specified only that app's widgets are returned, avoiding mixing in other apps' UI; unavailable without Root/Shizuku.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-30</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_device_ui_assert</div>
-                    <div class="tool-desc">断言界面上某个控件存在/不存在，自动给出通过或不通过；目标应用不在前台时结果一律按"没判完"处理，不会被别的应用的文字骗通过；冷启动等太久时同样明说而不是卡住；Toast 弹没弹也能自动检测（只判窗口、不读文字），文字内容仍需人工看图确认。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Asserts that a widget exists / does not exist on the screen and automatically reports pass or fail; when the target app is not in the foreground the result is always treated as "undecided", so text from another app cannot fake a pass; when a cold start takes too long it likewise says so instead of hanging; whether a Toast appeared can also be detected automatically (only the window is judged, text is not read), and the text content still needs a manual look at the screenshot.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-10-01</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_device_ui_click</div>
-                    <div class="tool-desc">点击界面上的一个控件，可顺带截图留证；应用被切后台时自动拉回再点；指定包名时只在目标应用里找控件，防止误点其他应用的同名按钮。想自动确认 Toast 弹没弹，加 expectToast 参数。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Clicks a widget on the screen, optionally taking a screenshot as evidence; if the app was sent to the background it is brought back automatically before clicking; when a package name is specified widgets are searched only in the target app, preventing mis-clicks on same-named buttons in other apps. To confirm automatically whether a Toast appeared, add the expectToast parameter.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-10-01</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_device_ui_input</div>
-                    <div class="tool-desc">向输入框输入文字；应用在后台时自动拉回再输入。输入后会回读输入框确认文字真正写入，没写进来自动重试一次并如实提示。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Types text into an input box; if the app is in the background it is brought back automatically before typing. After typing it reads the box back to confirm the text was really written, and if not it retries once automatically and reports honestly.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-10-01</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_device_logcat</div>
-                    <div class="tool-desc">读取设备日志，支持按时间范围和 crash 缓冲区查询并返回日志覆盖时间；带 sinceMs 时先按时间过滤再截断，首页命中目标时刻附近的历史日志，一页读不完会给出按时间前移的续读游标；请求的时间窗早于日志缓冲区时明说"窗内无日志"，不会拿边界信息冒充日志内容；按包名过滤时找不到进程号会自动改用多种方式定位或退化为包名匹配而不是报错；跨包观测受限时不要据此判断崩溃，稳定性问题请改用崩溃报告工具；输出行数受请求上限约束并附体积预估，超限的崩溃堆栈按整条事件裁剪、异常头保持完整。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Reads the device log; supports queries by time range and the crash buffer and returns the log coverage time; with sinceMs it filters by time first and then truncates, so the first page hits historical logs near the target moment, and when one page is not enough it gives a continuation cursor that moves back in time; when the requested time window is earlier than the log buffer it says plainly "no logs in window" and never passes boundary information off as log content; when filtering by package name and the process id cannot be found, it automatically tries several ways to locate it or falls back to package-name matching instead of erroring; when cross-package observation is restricted, do not judge crashes from it — use the crash report tool for stability issues; the number of output lines is bounded by the requested limit with a size estimate attached, and over-limit crash stacks are trimmed per whole event while the exception header stays complete.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-10-01</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_device_crash_report</div>
-                    <div class="tool-desc">按包名在有限预算内查询持久化的 Java/native 崩溃、ANR 和可用 tombstone 摘要；超时返回部分结果而不会挂起，点击后进程退出时先用它定位原因，再重试界面验证。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Queries, within a limited budget and by package name, persisted Java/native crashes, ANRs and available tombstone summaries; on timeout it returns partial results instead of hanging; when the process exits after a click, use it first to locate the cause, then retry UI verification.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-10-02</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_device_smoke_test</div>
-                    <div class="tool-desc">一键冒烟测试：自动启动应用、按顺序点击/输入、断言、截图、查日志；断言基于步骤完成后的最新界面判定；输入后自动收起键盘，被抢前台时自动拉回再继续；全程有服务端时间预算保护，步骤再长也不会把请求拖到客户端超时。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">One-step smoke test: automatically launches the app, taps/types in order, asserts, takes screenshots and checks logs; assertions are judged on the latest UI after each step completes; the keyboard is dismissed automatically after typing, and when the foreground is taken over the app is brought back and the test continues; the whole run is protected by a server-side time budget, so however long the steps are, the request will not be dragged to a client timeout.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-10-01</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_runtime_report</div>
-                    <div class="tool-desc">经用户同意后汇总已安装应用信息、当前界面、截图和日志证据，崩溃检测合并日志与系统 DropBox 落盘记录双源（刚装完就闪退这类日志抓不到的崩溃也能检出，只认最近 30 分钟的记录防历史误报）；某阶段因超预算被跳过不算失败，只有真正失败才标记 partial 并点名；仅作辅助诊断，不是正式验收。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">With the user's consent, aggregates installed-app information, the current UI, screenshots and log evidence; crash detection merges two sources — logs and the system DropBox records — (crashes that logs cannot catch, such as an immediate crash right after installation, are also detected; only records from the last 30 minutes are used to prevent false positives from history); a stage skipped because of exceeding the budget is not counted as a failure, and only a genuine failure is marked partial and named; for diagnostic aid only, not a formal acceptance test.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-10-01</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_hash_files</div>
-                    <div class="tool-desc">对比构建前后的文件指纹，确认修改真的打进包里了。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Compares file fingerprints before and after the build, confirming that the changes really made it into the package.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                     </div>
                 </div>
                 <div class="tool-group" id="grp-7">
-                <div class="tool-group-title">会话管理<small>编辑会话的查看与清理</small><span class="chev" aria-hidden="true"></span></div>
+                <div class="tool-group-title">Session management<small>View and clean up editing sessions</small><span class="chev" aria-hidden="true"></span></div>
                     <div class="tool-group-body">
                 <div class="tool-item">
                     <div class="tool-name">np_apk_session_list</div>
-                    <div class="tool-desc">列出所有编辑会话，各自改了什么一目了然；写冲突时来这看是谁占着锁。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Lists all editing sessions, with what each one changed clear at a glance; on a write conflict, look here to see who is holding the lock.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-28</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_session_delete</div>
-                    <div class="tool-desc">删掉不用的编辑会话，做清理。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Deletes editing sessions that are no longer used, for cleanup.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-28</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_session_gc</div>
-                    <div class="tool-desc">先预览再批量清理陈旧的编辑会话，默认保护未提交的修改，不会误删。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Previews first, then batch-cleans stale editing sessions; uncommitted changes are protected by default, so nothing is deleted by mistake.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-10-01</span>
                 </div>
                     </div>
                 </div>
                 <div class="tool-group" id="grp-8">
-                <div class="tool-group-title">文件与系统通用<small>手机文件操作，与 APK 无关也通用</small><span class="chev" aria-hidden="true"></span></div>
+                <div class="tool-group-title">General files &amp; system<small>Phone file operations, useful even without an APK</small><span class="chev" aria-hidden="true"></span></div>
                     <div class="tool-group-body">
                 <div class="tool-item">
                     <div class="tool-name">np_list_directory</div>
-                    <div class="tool-desc">列出手机某个文件夹里有什么，找文件用；没权限的地方会如实说明，不会装成空文件夹；像 /data 这类只能看到一部分的目录也会明说列表不完整。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Lists what is in a folder on the phone, for finding files; places without permission are honestly reported and not disguised as empty folders; directories where only part is visible, such as /data, are also stated to have an incomplete listing.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_get_file_info</div>
-                    <div class="tool-desc">查文件多大、什么时候改的，确认文件是否存在时用；特权通道下会明确给出可读/可写结论（无法确定时会标注）。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Checks how big a file is and when it was modified, for confirming whether a file exists; over a privileged channel it gives an explicit readable/writable conclusion (marked when it cannot be determined).</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_search_text_in_files</div>
-                    <div class="tool-desc">在多个文件里搜文字，二进制文件自动跳过；大目录分页搜索，一页扫不完会给续搜口令，交回去接着扫。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Searches text across multiple files, automatically skipping binary files; large directories are searched page by page, and when one page cannot finish it gives a continuation token to hand back and keep scanning.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_search_text</div>
-                    <div class="tool-desc">在单个文件里搜文字，支持正则和分页，命中行号按 1 起算；翻页按提示交给续读工具。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Searches text in a single file, supporting regex and paging, with matched line numbers counted from 1; to page, hand over to the continue-reading tool as prompted.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_read_text</div>
-                    <div class="tool-desc">按行读取文本，支持大文件；少量安全的系统信息文件可通过受限读取查看，不能在此编辑。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Reads text by lines, supporting large files; a few safe system-information files can be viewed through restricted reads, and cannot be edited here.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_edit_text</div>
-                    <div class="tool-desc">替换、插入或删除文本文件内容，按版本锁防覆盖；参数拼错或缺少写入内容时整批拒绝，删除文字需明确填写空内容。</div>
-                    <span class="tool-tag">写入</span>
+                    <div class="tool-desc">Replaces, inserts or deletes content of text files, protected against overwriting by a version lock; when parameters are misspelled or write content is missing the whole batch is rejected, and deleting text requires explicitly giving empty content.</div>
+                    <span class="tool-tag">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_read_bytes</div>
-                    <div class="tool-desc">按窗口查看文件的十六进制字节；也能安全读取少量系统信息文件，设备节点等特殊文件会被拒绝。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Views a file's hex bytes by window; a few system-information files can also be read safely, and special files such as device nodes are rejected.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_patch_bytes</div>
-                    <div class="tool-desc">按整数字节位置修改文件内容，支持插入、删除和替换；修改前先核对文件版本，任一补丁不匹配时整批不动。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Modifies file content by integer byte position, supporting insert, delete and replace; the file version is checked before modifying, and if any patch does not match nothing in the batch is changed.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_search_bytes</div>
-                    <div class="tool-desc">在文件或压缩包条目（解压后）里搜十六进制字节，支持一次多个模式、密码加密包与跨条目续扫；条目前缀筛选用顶层 entryPrefix 按条目全路径匹配；全范围搜索扫完整个范围不截断；压缩包本体搜不到会提醒先解压；权限被拒会明确报 PERMISSION_DENIED 并附恢复指引，不再笼统报扫描失败。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Searches hex bytes in a file or an archive entry (after extraction), supporting several patterns at once, password-protected archives and cross-entry continued scanning; entry prefix filtering uses the top-level entryPrefix matched against the full entry path; a full-range search scans the whole range without truncation; if the archive itself yields no match it reminds you to extract first; a denied permission is clearly reported as PERMISSION_DENIED with recovery guidance, instead of a vague scan failure.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_hash_files</div>
-                    <div class="tool-desc">计算文件或压缩包条目的指纹以核对内容；支持少量安全系统信息文件，每项失败都会说明原因。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Computes fingerprints of files or archive entries to verify content; a few safe system-information files are supported, and every item that fails explains why.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_compress</div>
-                    <div class="tool-desc">把文件打包压缩成 zip、7z 等格式；zip 和 7z 支持传密码创建加密包。打包文件夹会保留文件夹名作为前缀，响应会附上真实条目名清单，避免猜名字。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Packs and compresses files into formats such as zip and 7z; zip and 7z support creating encrypted archives with a password. When packing a folder, the folder name is kept as a prefix, and the response attaches the list of real entry names, so there is no need to guess names.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_extract</div>
-                    <div class="tool-desc">解压压缩包，取出里面的文件。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Extracts an archive and takes out the files inside.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_list_archive</div>
-                    <div class="tool-desc">不解压也能看压缩包里有哪些文件：按路径前缀、通配符和文件/目录筛选，结果分页返回；加密包先传密码。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Shows which files are in an archive without extracting: filter by path prefix, wildcard and file/directory, with results returned in pages; for encrypted archives pass the password first.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-10-23</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_edit_zip</div>
-                    <div class="tool-desc">直接改 zip 包：加文件、删文件、换文件，不用先解压再打包。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Edits a zip package directly: add, delete and replace files without extracting and repacking first.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_exists</div>
-                    <div class="tool-desc">问一下某个文件存不存在；权限看不到的地方会如实说明，不会谎报不存在。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Asks whether a file exists; places where permissions prevent seeing are honestly reported, and it never falsely claims nonexistence.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_delete</div>
-                    <div class="tool-desc">删文件或文件夹（需要确认防手滑；预览模式不用确认；系统目录一律拒删）。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Deletes a file or folder (confirmation required to guard against slips; preview mode needs no confirmation; system directories are always refused).</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_output_cleanup</div>
-                    <div class="tool-desc">清理 MCP 输出目录里重复的旧产物：每组保留最新几份，多余的删掉；你手动放的原始文件和正在使用的工作区源 APK 永久保护。先预览再确认，绝不误删。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Cleans up duplicate old outputs in the MCP output directory: keeps the newest few of each group and deletes the extras; original files you placed manually and the source APK of a workspace in use are permanently protected. Preview first, then confirm — never deletes by mistake.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-10-06</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_move</div>
-                    <div class="tool-desc">移动或重命名文件（源文件会消失，这是移动不是复制；想保留原文件请用复制类工具）。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Moves or renames a file (the source file disappears — this is a move, not a copy; use a copy tool if you want to keep the original).</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_download_add</div>
-                    <div class="tool-desc">把 HTTP、HLS、DASH 链接加入下载队列，可批量，并自动带上来源页和请求头；HLS 可限制画质上限，任务在后台下载，完成情况用列表查看。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Adds HTTP, HLS and DASH links to the download queue, in batches, and automatically carries the source page and request headers; HLS can be limited to a maximum quality, tasks download in the background, and completion can be checked with the list.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-11-29</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_download_list</div>
-                    <div class="tool-desc">查看下载队列和已完成任务：进度、字节进度、速度、状态、分类、合并情况一目了然，只读不改。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Shows the download queue and finished tasks: progress, byte progress, speed, status, category and merge status at a glance; read-only.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-11-29</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_download_control</div>
-                    <div class="tool-desc">控制某个下载任务：暂停、继续、重试、置顶、删除，或按 SHA-256 校验文件；删除文件必须明确确认，不会误删。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Controls a download task: pause, resume, retry, move to top, delete, or verify the file by SHA-256; deleting files requires explicit confirmation, so nothing is deleted by mistake.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-11-29</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_write_file</div>
-                    <div class="tool-desc">把文字保存成手机文件，不指定编码默认按 UTF-8（老编码文件仍要求写明编码）；覆盖已有文件需要显式确认，系统保护目录写不进去。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Saves text as a file on the phone; when no encoding is specified it defaults to UTF-8 (files in legacy encodings still require the encoding to be stated); overwriting an existing file requires explicit confirmation, and system-protected directories cannot be written.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_append</div>
-                    <div class="tool-desc">往文件末尾追加内容，不动原有部分；多行内容可用 contentChunks 数组分块传入，防止换行在客户端被转义；不指定编码默认按 UTF-8（老编码文件仍要求写明编码）。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Appends content to the end of a file without touching the existing part; multi-line content can be passed in blocks using the contentChunks array, so line breaks are not escaped by the client; when no encoding is specified it defaults to UTF-8 (files in legacy encodings still require the encoding to be stated).</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_write_file_from</div>
-                    <div class="tool-desc">把电脑上的文件传到手机。传图片、压缩包等大文件都用它。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Transfers a file from the computer to the phone. Use it for large files such as images and archives.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_execute_shell</div>
-                    <div class="tool-desc">执行 shell 命令，返回结构化的标准输出、错误输出和退出码；可先 dryRun 预览风险分类，高风险操作仍需明确确认。</div>
-                    <span class="tool-tag destructive">写入</span>
+                    <div class="tool-desc">Executes a shell command and returns structured stdout, stderr and exit code; you can dryRun first to preview the risk classification, and high-risk operations still require explicit confirmation.</div>
+                    <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_list_installed_apps</div>
-                    <div class="tool-desc">列出手机上装了哪些应用，可搜索、按时间或大小排序；想知道装了什么、查某应用信息时用。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Lists which apps are installed on the phone, searchable and sortable by time or size; use it to find out what is installed or to look up a given app.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                     </div>
                 </div>
                 <div class="tool-group" id="grp-9">
-                <div class="tool-group-title">辅助工具<small>分页续读、查说明书</small><span class="chev" aria-hidden="true"></span></div>
+                <div class="tool-group-title">Helper tools<small>Paged continuation, reading the manual</small><span class="chev" aria-hidden="true"></span></div>
                     <div class="tool-group-body">
                 <div class="tool-item">
                     <div class="tool-name">np_apk_continue</div>
-                    <div class="tool-desc">继续读上次搜索、列表或本地文件分页结果的下一页；必须原样复制上一页 nextActions 里的 cursor，不能手工改写。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Continues to the next page of the last search, list or local-file paged result; the cursor in the previous page's nextActions must be copied exactly and cannot be rewritten by hand.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_help</div>
-                    <div class="tool-desc">让 AI 按需查工具的完整说明和用法专题；遇到报错可以按错误码查官方处置建议。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Lets the AI look up the full description and usage topics of tools on demand; when an error occurs you can look up the official handling advice by error code.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_get_time_info</div>
-                    <div class="tool-desc">查手机当前的时间、日期和时区，安排设备定时任务时用；电脑时间请查看宿主侧时钟。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Checks the phone's current time, date and time zone, for scheduling timed device tasks; for the computer's time, check the host-side clock.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-30</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_get_session_stats</div>
-                    <div class="tool-desc">统计调用次数、耗时和最慢调用，按阶段复盘；工作区台账可跨重启查询，后台任务耗时单列，调用时间跨度与累计耗时分别展示。没有工作区归属的本地文件调用会单独披露；按时间窗查询时不再给出容易误读的覆盖率，改为并列“窗口内归因次数”和“进程级本池次数”两个绝对值（本地池没有逐调用时间戳），窗口内本地调用的口径说明在精简档下也会保留。</div>
-                    <span class="tool-tag">只读</span>
+                    <div class="tool-desc">Reports call counts, durations and the slowest calls, for review by stage; the workspace ledger can be queried across restarts, background task durations are listed separately, and the call time span and cumulative duration are shown separately. Local-file calls with no workspace ownership are disclosed separately; when querying by time window it no longer gives an easily misread coverage rate, and instead shows two absolute values side by side, "attributed calls in window" and "process-level calls in this pool" (the local pool has no per-call timestamps), and the explanation of how in-window local calls are counted is kept even in the compact mode.</div>
+                    <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-10-08</span>
                 </div>
                     </div>
@@ -1236,7 +1236,7 @@ $npLangFile = np_lang_content('mcp_help');
 
     </div>
     <script>
-        // 工具总数自动统计：跟随下方 tool-name 条目数量，避免手工维护失步
+        // Tool count is computed automatically: follows the number of tool-name entries below, avoiding manual maintenance drifting out of sync
         (function () {
             var badge = document.getElementById("tool-count-badge");
             if (!badge) return;
@@ -1244,7 +1244,7 @@ $npLangFile = np_lang_content('mcp_help');
             badge.textContent = (<?php echo json_encode(np_t('%d 个可用工具', '%d tools available', '%d инструментов доступно')); ?>).replace("%d", count);
         })();
 
-        // 分组手风琴 + 锚点导航：默认展开第一组，点标题切换，点导航跳组
+        // Group accordion + anchor navigation: first group expanded by default, click a title to toggle, click navigation to jump to a group
         (function () {
             var groups = Array.prototype.slice.call(document.querySelectorAll(".tool-group"));
             if (!groups.length) return;
