@@ -1,6 +1,6 @@
 # NP-Manager
 ##### Name: NP Manager
-##### Author: Chuiniu'er (吹牛儿)
+##### Author: Chuiniu'er
 ##### Latest version: v3.2.17
 ##### Email: 2863678687@qq.com
 ##### QQ group for discussion: 1058551673
@@ -34,7 +34,7 @@ thanks to nwdxlgzs ("Unforgettable Melody") for providing the v3 signature readi
 thanks to Eirv for providing EirvSignKiller and FancyBypass;
 thanks to LingXing for providing SRPatch;
 thanks to Hacen HADDU for translating the app into French;
-thanks to Pingfan wo Rensheng (平凡を人生) for further refining and improving the app icon;
+thanks to Pingfan wo Rensheng for further refining and improving the app icon;
 thanks to فردین صلاح الدین for proofreading the Persian translation and for translating the smali syntax into Persian;
 
 Notes:

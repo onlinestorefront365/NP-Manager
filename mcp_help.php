@@ -15,7 +15,7 @@ $npLangFile = np_lang_content('mcp_help');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo np_t('NP Manager MCP 使用帮助', 'NP Manager MCP Help', 'Руководство по MCP в NP Manager'); ?></title>
+    <title><?php echo np_t('NP Manager MCP Help', 'NP Manager MCP Help', 'Руководство по MCP в NP Manager'); ?></title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -1230,8 +1230,8 @@ $npLangFile = np_lang_content('mcp_help');
         </div>
 <?php } ?>
         <div class="footer">
-            NP Manager &mdash; <?php echo np_t('MCP 服务 v1.1', 'MCP Service v1.1', 'Служба MCP v1.1'); ?><br>
-            <span style="font-size:13px;color:#9ca3af;"><?php echo np_t('最后更新：2026-10-07', 'Last updated: 2026-10-07', 'Последнее обновление: 2026-10-07'); ?></span>
+            NP Manager &mdash; <?php echo np_t('MCP Service v1.1', 'MCP Service v1.1', 'Служба MCP v1.1'); ?><br>
+            <span style="font-size:13px;color:#9ca3af;"><?php echo np_t('Last updated: 2026-10-07', 'Last updated: 2026-10-07', 'Последнее обновление: 2026-10-07'); ?></span>
         </div>
 
     </div>
@@ -1241,7 +1241,7 @@ $npLangFile = np_lang_content('mcp_help');
             var badge = document.getElementById("tool-count-badge");
             if (!badge) return;
             var count = document.querySelectorAll(".tool-name").length;
-            badge.textContent = (<?php echo json_encode(np_t('%d 个可用工具', '%d tools available', '%d инструментов доступно')); ?>).replace("%d", count);
+            badge.textContent = (<?php echo json_encode(np_t('%d tools available', '%d tools available', '%d инструментов доступно')); ?>).replace("%d", count);
         })();
 
         // Group accordion + anchor navigation: first group expanded by default, click a title to toggle, click navigation to jump to a group
